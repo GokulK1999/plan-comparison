@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare memberships | Ironleaf Gym</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <p class="brand">Ironleaf Gym</p>
+  </header>
+
+  <main>
+    <h1>Compare memberships</h1>
+    <p>Three gym memberships, compared across 15 features.</p>
+
+    <div class="controls">
+      <!-- Shown only on narrow screens, where two plans fit at a time -->
+      <fieldset class="plan-picker">
+        <legend>Plans to compare</legend>
+        <label><input type="radio" name="plans" value="basic-plus" checked> Basic and Plus</label>
+        <label><input type="radio" name="plans" value="basic-elite"> Basic and Elite</label>
+        <label><input type="radio" name="plans" value="plus-elite"> Plus and Elite</label>
+      </fieldset>
+
+      <button type="button" id="highlight" aria-pressed="false">Highlight differences</button>
+      <p id="status" role="status"></p>
+    </div>
+
+    <table id="plans" data-plans="basic-plus">
+      <caption>Features included in each plan</caption>
+      <thead>
+        <tr>
+          <th scope="col">Feature</th>
+          <th scope="col">Basic</th>
+          <th scope="col">Plus</th>
+          <th scope="col">Elite</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Opening hours</th>
+          <td>Off-peak</td>
+          <td>All day</td>
+          <td>24/7</td>
+        </tr>
+        <tr>
+          <th scope="row">Gym locations</th>
+          <td>1</td>
+          <td>5</td>
+          <td>All</td>
+        </tr>
+        <tr>
+          <th scope="row">Group classes per month</th>
+          <td>2</td>
+          <td>10</td>
+          <td>Unlimited</td>
+        </tr>
+        <tr>
+          <th scope="row">Trainer sessions per month</th>
+          <td>None</td>
+          <td>1</td>
+          <td>4</td>
+        </tr>
+        <tr>
+          <th scope="row">Guest passes per month</th>
+          <td>None</td>
+          <td>2</td>
+          <td>5</td>
+        </tr>
+        <tr>
+          <th scope="row">Locker</th>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <th scope="row">Showers</th>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <th scope="row">Pool</th>
+          <td>No</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <th scope="row">Sauna</th>
+          <td>No</td>
+          <td>No</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <th scope="row">Fitness check</th>
+          <td>Yearly</td>
+          <td>Monthly</td>
+          <td>Monthly</td>
+        </tr>
+        <tr>
+          <th scope="row">Diet plan</th>
+          <td>No</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <th scope="row">Towel service</th>
+          <td>No</td>
+          <td>No</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <th scope="row">Workout app</th>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <th scope="row">Free Wi-Fi</th>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <th scope="row">Cancel anytime</th>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+
+  <footer>
+    <p>Ironleaf Gym is a fictional gym made for this demo.</p>
+  </footer>
+</body>
+</html>
