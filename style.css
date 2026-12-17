@@ -1,0 +1,157 @@
+:root {
+  --text: #17212b;
+  --muted: #52606d;
+  --line: #cbd5de;
+  --accent: #0b5c5a;
+  --highlight: #fff3c9;
+  --highlight-edge: #8a5a00;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 60rem;
+  padding: 1rem;
+  color: var(--text);
+  background: #fff;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.brand {
+  margin: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+h1 {
+  margin: 1rem 0 0;
+  line-height: 1.2;
+}
+
+footer {
+  margin-top: 2rem;
+  color: var(--muted);
+}
+
+/* Controls */
+.controls {
+  margin: 1.5rem 0;
+}
+
+.plan-picker {
+  display: none;
+  margin: 0 0 1rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.plan-picker label {
+  display: block;
+  padding: 0.4rem 0;
+}
+
+.plan-picker input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0 0.5rem 0 0;
+  vertical-align: middle;
+  accent-color: var(--accent);
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--accent);
+  border-radius: 0.5rem;
+  color: var(--accent);
+  background: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button[aria-pressed="true"] {
+  color: #fff;
+  background: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 3px;
+}
+
+#status {
+  min-height: 1.5em;
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+caption {
+  padding-bottom: 0.5rem;
+  color: var(--muted);
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+thead th {
+  border-bottom: 2px solid var(--text);
+}
+
+tr.differs > * {
+  background: var(--highlight);
+}
+
+tr.differs > th {
+  box-shadow: inset 4px 0 var(--highlight-edge);
+}
+
+/* A text label, so the highlight does not depend on color alone */
+.tag {
+  display: block;
+  color: var(--highlight-edge);
+  font-size: 0.875rem;
+}
+
+/* Narrow screens: show two plans at a time.
+   Columns: 1 = feature, 2 = Basic, 3 = Plus, 4 = Elite */
+@media (max-width: 40rem) {
+  .plan-picker {
+    display: block;
+  }
+
+  [data-plans="basic-plus"] tr > :nth-child(4),
+  [data-plans="basic-elite"] tr > :nth-child(3),
+  [data-plans="plus-elite"] tr > :nth-child(2) {
+    display: none;
+  }
+
+  /* Size columns by their longest word, so words do not break */
+  table {
+    table-layout: auto;
+  }
+
+  th,
+  td {
+    padding: 0.6rem 0.5rem;
+  }
+}
