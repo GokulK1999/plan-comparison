@@ -2,11 +2,11 @@
 
 An accessible, responsive page that compares three gym memberships across 15 features. A button highlights the features that differ.
 
-Ironleaf Gym is a fictional gym. The plans and values are made up.
+Ironleaf Gym is a fictional gym. The plans, prices and values are made up.
 
 ## Built with
 
-HTML, CSS and JavaScript. There are no frameworks, dependencies or environment variables.
+HTML, CSS and JavaScript. There are no frameworks, packages or environment variables. The Barlow fonts load from Google Fonts, and the page uses system fonts if they are unavailable.
 
 ## Run it locally
 
@@ -44,13 +44,13 @@ Showing two plans keeps the values side by side and keeps a real table for scree
 | Arrow keys | Change the pair of plans (narrow screens) |
 | Space or Enter | Turn the highlight on or off |
 
-The order of the controls in the HTML matches the order on screen. Every control shows a blue outline when it has keyboard focus. In Safari, Tab may skip some controls unless keyboard navigation is turned on in the settings.
+The order of the controls in the HTML matches the order on screen. Every control shows a white outline when it has keyboard focus. In Safari, Tab may skip some controls unless keyboard navigation is turned on in the settings.
 
 ## Accessibility
 
 - The table uses `caption`, `thead`, `th scope="col"` and `th scope="row"`, so each value is linked to its plan and feature.
 - The highlight button uses `aria-pressed` to report whether it is on.
-- Values are written as words, such as "Yes" and "No", instead of icons.
+- "Yes" and "No" are written as words. The tick and cross beside them are decorative.
 
 ## Limits
 

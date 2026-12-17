@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Compare memberships | Ironleaf Gym</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;family=Barlow:wght@400;600&amp;display=swap">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -13,8 +16,10 @@
   </header>
 
   <main>
-    <h1>Compare memberships</h1>
-    <p>Three gym memberships, compared across 15 features.</p>
+    <div class="intro">
+      <h1>Compare memberships</h1>
+      <p>Three gym memberships, compared across 15 features.</p>
+    </div>
 
     <div class="controls">
       <!-- Shown only on narrow screens, where two plans fit at a time -->
@@ -34,9 +39,22 @@
       <thead>
         <tr>
           <th scope="col">Feature</th>
-          <th scope="col">Basic</th>
-          <th scope="col">Plus</th>
-          <th scope="col">Elite</th>
+          <th scope="col">
+            <span class="plan-name">Basic</span>
+            <span class="price">₹999</span>
+            <span class="period">per month</span>
+          </th>
+          <th scope="col">
+            <span class="plan-name">Plus</span>
+            <span class="price">₹1,799</span>
+            <span class="period">per month</span>
+            <span class="badge">Most popular</span>
+          </th>
+          <th scope="col">
+            <span class="plan-name">Elite</span>
+            <span class="price">₹2,999</span>
+            <span class="period">per month</span>
+          </th>
         </tr>
       </thead>
       <tbody>
@@ -72,27 +90,27 @@
         </tr>
         <tr>
           <th scope="row">Locker</th>
-          <td>Yes</td>
-          <td>Yes</td>
-          <td>Yes</td>
+          <td><span class="yes">Yes</span></td>
+          <td><span class="yes">Yes</span></td>
+          <td><span class="yes">Yes</span></td>
         </tr>
         <tr>
           <th scope="row">Showers</th>
-          <td>Yes</td>
-          <td>Yes</td>
-          <td>Yes</td>
+          <td><span class="yes">Yes</span></td>
+          <td><span class="yes">Yes</span></td>
+          <td><span class="yes">Yes</span></td>
         </tr>
         <tr>
           <th scope="row">Pool</th>
-          <td>No</td>
-          <td>Yes</td>
-          <td>Yes</td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes">Yes</span></td>
+          <td><span class="yes">Yes</span></td>
         </tr>
         <tr>
           <th scope="row">Sauna</th>
-          <td>No</td>
-          <td>No</td>
-          <td>Yes</td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes">Yes</span></td>
         </tr>
         <tr>
           <th scope="row">Fitness check</th>
@@ -102,33 +120,33 @@
         </tr>
         <tr>
           <th scope="row">Diet plan</th>
-          <td>No</td>
-          <td>Yes</td>
-          <td>Yes</td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes">Yes</span></td>
+          <td><span class="yes">Yes</span></td>
         </tr>
         <tr>
           <th scope="row">Towel service</th>
-          <td>No</td>
-          <td>No</td>
-          <td>Yes</td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes">Yes</span></td>
         </tr>
         <tr>
           <th scope="row">Workout app</th>
-          <td>Yes</td>
-          <td>Yes</td>
-          <td>Yes</td>
+          <td><span class="yes">Yes</span></td>
+          <td><span class="yes">Yes</span></td>
+          <td><span class="yes">Yes</span></td>
         </tr>
         <tr>
           <th scope="row">Free Wi-Fi</th>
-          <td>Yes</td>
-          <td>Yes</td>
-          <td>Yes</td>
+          <td><span class="yes">Yes</span></td>
+          <td><span class="yes">Yes</span></td>
+          <td><span class="yes">Yes</span></td>
         </tr>
         <tr>
           <th scope="row">Cancel anytime</th>
-          <td>Yes</td>
-          <td>Yes</td>
-          <td>Yes</td>
+          <td><span class="yes">Yes</span></td>
+          <td><span class="yes">Yes</span></td>
+          <td><span class="yes">Yes</span></td>
         </tr>
       </tbody>
     </table>

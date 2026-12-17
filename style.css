@@ -1,10 +1,14 @@
 :root {
-  --text: #17212b;
-  --muted: #52606d;
-  --line: #cbd5de;
-  --accent: #0b5c5a;
-  --highlight: #fff3c9;
-  --highlight-edge: #8a5a00;
+  color-scheme: dark;
+  --background: #0f110d;
+  --surface: #1a1d17;
+  --text: #f4f6ee;
+  --muted: #b0b7a6;
+  --line: #363b30;
+  --accent: #c8f135;
+  --on-accent: #14170c;
+  --highlight: #2d3514;
+  --heading-font: "Barlow Condensed", "Avenir Next Condensed", "Arial Narrow", sans-serif;
 }
 
 * {
@@ -13,23 +17,39 @@
 
 body {
   margin: 0 auto;
-  max-width: 60rem;
-  padding: 1rem;
+  max-width: 68rem;
+  padding: 1.25rem 1rem 2rem;
   color: var(--text);
-  background: #fff;
-  font-family: system-ui, sans-serif;
+  background: var(--background);
+  font-family: "Barlow", system-ui, sans-serif;
   line-height: 1.5;
 }
 
 .brand {
   margin: 0;
   color: var(--accent);
+  font-family: var(--heading-font);
+  font-size: 1.5rem;
   font-weight: 700;
 }
 
+.intro {
+  margin: 2rem 0;
+}
+
+.intro p {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
 h1 {
-  margin: 1rem 0 0;
-  line-height: 1.2;
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: clamp(3rem, 11vw, 6.5rem);
+  font-weight: 700;
+  line-height: 0.9;
+  text-transform: uppercase;
 }
 
 footer {
@@ -39,14 +59,14 @@ footer {
 
 /* Controls */
 .controls {
-  margin: 1.5rem 0;
+  margin: 0 0 1.5rem;
 }
 
 .plan-picker {
   display: none;
   margin: 0 0 1rem;
   padding: 0.5rem 1rem;
-  border: 1px solid var(--line);
+  border: 1px solid #7d8572;
   border-radius: 0.5rem;
 }
 
@@ -64,24 +84,24 @@ footer {
 }
 
 button {
-  min-height: 2.75rem;
-  padding: 0.5rem 1rem;
+  min-height: 3rem;
+  padding: 0.5rem 1.25rem;
   border: 2px solid var(--accent);
   border-radius: 0.5rem;
   color: var(--accent);
-  background: #fff;
+  background: transparent;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
 
 button[aria-pressed="true"] {
-  color: #fff;
+  color: var(--on-accent);
   background: var(--accent);
 }
 
 :focus-visible {
-  outline: 3px solid #1d4ed8;
+  outline: 3px solid #fff;
   outline-offset: 3px;
 }
 
@@ -94,7 +114,8 @@ button[aria-pressed="true"] {
 /* Table */
 table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   table-layout: fixed;
 }
 
@@ -106,15 +127,77 @@ caption {
 
 th,
 td {
-  padding: 0.75rem;
+  padding: 0.875rem 1rem;
   border-bottom: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
   overflow-wrap: break-word;
 }
 
+tbody th {
+  font-weight: 600;
+}
+
+/* Plan names stay visible while the table scrolls */
 thead th {
-  border-bottom: 2px solid var(--text);
+  position: sticky;
+  top: 0;
+  border-bottom: 2px solid var(--accent);
+  background: var(--surface);
+}
+
+thead th:first-child {
+  vertical-align: bottom;
+}
+
+.plan-name,
+.price,
+.period {
+  display: block;
+}
+
+.plan-name {
+  color: var(--accent);
+  font-family: var(--heading-font);
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+.price {
+  font-size: 1.125rem;
+}
+
+.period {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.badge {
+  display: inline-block;
+  margin-top: 0.25rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 0.25rem;
+  color: var(--on-accent);
+  background: var(--accent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* Decorative tick and cross. The words carry the meaning. */
+.yes,
+.no {
+  padding-left: 1.4rem;
+  background: left center / 1rem no-repeat;
+}
+
+.yes {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23c8f135' stroke-width='2.5'%3E%3Cpath d='M2 8.5l4 4 8-9'/%3E%3C/svg%3E");
+}
+
+.no {
+  color: var(--muted);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23b0b7a6' stroke-width='2'%3E%3Cpath d='M3 3l10 10M13 3L3 13'/%3E%3C/svg%3E");
 }
 
 tr.differs > * {
@@ -122,13 +205,13 @@ tr.differs > * {
 }
 
 tr.differs > th {
-  box-shadow: inset 4px 0 var(--highlight-edge);
+  box-shadow: inset 4px 0 var(--accent);
 }
 
 /* A text label, so the highlight does not depend on color alone */
 .tag {
   display: block;
-  color: var(--highlight-edge);
+  color: var(--accent);
   font-size: 0.875rem;
 }
 
@@ -152,6 +235,6 @@ tr.differs > th {
 
   th,
   td {
-    padding: 0.6rem 0.5rem;
+    padding: 0.7rem 0.5rem;
   }
 }
